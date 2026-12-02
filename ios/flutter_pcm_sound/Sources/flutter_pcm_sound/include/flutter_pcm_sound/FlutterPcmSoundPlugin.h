@@ -1,3 +1,4 @@
+#import <TargetConditionals.h>
 
 #if TARGET_OS_OSX
 #import <FlutterMacOS/FlutterMacOS.h>

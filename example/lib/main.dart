@@ -1,33 +1,34 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_pcm_sound/flutter_pcm_sound.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return PcmSoundApp();
+    return const PcmSoundApp();
   }
 }
 
 class PcmSoundApp extends StatefulWidget {
+  const PcmSoundApp({super.key});
+
   @override
-  _PcmSoundAppState createState() => _PcmSoundAppState();
+  State<PcmSoundApp> createState() => _PcmSoundAppState();
 }
 
 class _PcmSoundAppState extends State<PcmSoundApp> with WidgetsBindingObserver {
   static const int sampleRate = 48000;
   bool _isPlaying = false;
-  bool _isActive = true; 
+  bool _isActive = true;
   int _remainingFrames = 0;
   MajorScale scale = MajorScale(sampleRate: sampleRate, noteDuration: 0.20);
 
-  final GlobalKey<ScaffoldMessengerState> _scaffoldMessengerKey =
-      GlobalKey<ScaffoldMessengerState>();
+  final GlobalKey<ScaffoldMessengerState> _scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
 
   @override
   void initState() {
@@ -55,9 +56,7 @@ class _PcmSoundAppState extends State<PcmSoundApp> with WidgetsBindingObserver {
   }
 
   bool _showError(Object? err, StackTrace st) {
-    _scaffoldMessengerKey.currentState?.showSnackBar(
-      SnackBar(content: Text("feed failed: $err")),
-    );
+    _scaffoldMessengerKey.currentState?.showSnackBar(SnackBar(content: Text("feed failed: $err")));
     return true;
   }
 
@@ -69,8 +68,7 @@ class _PcmSoundAppState extends State<PcmSoundApp> with WidgetsBindingObserver {
     // Only feed if playing AND app is active
     if (_isPlaying && _isActive) {
       List<int> frames = scale.generate(periods: 20);
-      await FlutterPcmSound.feed(PcmArrayInt16.fromList(frames))
-          .onError(_showError);
+      await FlutterPcmSound.feed(PcmArrayInt16.fromList(frames)).onError(_showError);
     }
   }
 
@@ -78,9 +76,9 @@ class _PcmSoundAppState extends State<PcmSoundApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return MaterialApp(
       scaffoldMessengerKey: _scaffoldMessengerKey,
-      theme: ThemeData(primarySwatch: Colors.blue),
+      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue)),
       home: Scaffold(
-        appBar: AppBar(centerTitle: true, title: Text('Flutter PCM Sound')),
+        appBar: AppBar(centerTitle: true, title: const Text('Flutter PCM Sound')),
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -90,13 +88,13 @@ class _PcmSoundAppState extends State<PcmSoundApp> with WidgetsBindingObserver {
                   _isPlaying = true;
                   FlutterPcmSound.start();
                 },
-                child: Text('Play'),
+                child: const Text('Play'),
               ),
               ElevatedButton(
                 onPressed: () {
                   _isPlaying = false;
                 },
-                child: Text('Stop'),
+                child: const Text('Stop'),
               ),
               Text('$_remainingFrames Remaining Frames'),
             ],

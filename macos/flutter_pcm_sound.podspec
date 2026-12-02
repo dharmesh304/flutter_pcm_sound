@@ -11,10 +11,10 @@ Pod::Spec.new do |s|
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'Chip Weinberger' => 'weinbergerc@gmail.com' }
   s.source           = { :path => '.' }
-  s.source_files = 'Classes/**/*'
-  s.public_header_files = 'Classes/**/*.h'
+  s.source_files = 'flutter_pcm_sound/Sources/flutter_pcm_sound/**/*.{h,m}'
+  s.public_header_files = 'flutter_pcm_sound/Sources/flutter_pcm_sound/include/**/*.h'
   s.dependency 'FlutterMacOS'
-  s.platform = :osx, '10.11'
+  s.platform = :osx, '12.0'
   s.framework = 'CoreAudio'
   s.pod_target_xcconfig = {
     'DEFINES_MODULE' => 'YES',

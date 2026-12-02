@@ -6,11 +6,12 @@ description: flutter_pcm_sound example app.
 publish_to: 'none'
 
 environment:
-  sdk: ">=2.15.1 <4.0.0"
+  sdk: ^3.14.0
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.1.0
 
   flutter_pcm_sound:
     path: ../
@@ -18,3 +19,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
