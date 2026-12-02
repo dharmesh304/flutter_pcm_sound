@@ -1,6 +1,6 @@
 name: flutter_pcm_sound_plus
 description: Send real-time 16-bit integer PCM audio directly to device speakers on Android, iOS, and macOS.
-version: 1.0.0
+version: 1.0.1
 homepage: https://github.com/dharmesh304/flutter_pcm_sound
 repository: https://github.com/dharmesh304/flutter_pcm_sound
 
