@@ -1,4 +1,4 @@
-package com.lib.flutter_pcm_sound;
+package com.lib.flutter_pcm_sound_plus;
 
 import android.os.Build;
 import android.media.AudioFormat;
@@ -27,14 +27,14 @@ import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
 
 /**
- * FlutterPcmSoundPlugin implements a "one pedal" PCM sound playback mechanism.
+ * FlutterPcmSoundPlusPlugin implements a "one pedal" PCM sound playback mechanism.
  * Playback starts automatically when samples are fed and stops when no more samples are available.
  */
-public class FlutterPcmSoundPlugin implements
+public class FlutterPcmSoundPlusPlugin implements
     FlutterPlugin,
     MethodChannel.MethodCallHandler
 {
-    private static final String CHANNEL_NAME = "flutter_pcm_sound/methods";
+    private static final String CHANNEL_NAME = "flutter_pcm_sound_plus/methods";
     private static final int MAX_FRAMES_PER_BUFFER = 200;
 
     private MethodChannel mMethodChannel;

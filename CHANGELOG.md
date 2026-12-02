@@ -1,3 +1,10 @@
+## 3.4.0
+* **[Breaking]** Rename package to `flutter_pcm_sound_plus` (method channel `flutter_pcm_sound_plus/methods`, Android package `com.lib.flutter_pcm_sound_plus`, plugin class `FlutterPcmSoundPlusPlugin`)
+* **[Upgrade]** Upgrade project to Flutter 3.50.1 / Dart 3.14.0 (`flutter_lints` 6.0.0)
+* **[Upgrade]** Android: migrate to Gradle Kotlin DSL (`AGP 9.3.1`, `compileSdk = 36`, `minSdk = 24`)
+* **[Upgrade]** iOS & macOS: add Swift Package Manager support and bump minimum deployment targets to iOS 15.0 / macOS 12.0
+* **[Upgrade]** Example: migrate to `package:material_ui/material_ui.dart`
+
 ## 3.3.3
 * **[Docs]** update readme
 

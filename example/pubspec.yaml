@@ -1,5 +1,5 @@
 name: example
-description: flutter_pcm_sound example app.
+description: flutter_pcm_sound_plus example app.
 
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -13,7 +13,7 @@ dependencies:
     sdk: flutter
   material_ui: ^1.1.0
 
-  flutter_pcm_sound:
+  flutter_pcm_sound_plus:
     path: ../
 
 dev_dependencies:

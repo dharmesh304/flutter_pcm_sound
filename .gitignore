@@ -1,7 +1,16 @@
 .DS_Store
 .vscode
 .dart_tool/
+.swiftpm/
+.build/
+.flutter-plugins-dependencies
+.swiftpm/
+**/doc/api/
+/build/*
+/coverage/
 pubspec.lock
+android/.gradle/
+android/build/
 example/*
 !example/lib/
 !example/lib/main.dart

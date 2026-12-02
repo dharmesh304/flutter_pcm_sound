@@ -1,11 +1,11 @@
 import 'package:flutter/services.dart';
-import 'package:flutter_pcm_sound/flutter_pcm_sound.dart';
+import 'package:flutter_pcm_sound_plus/flutter_pcm_sound_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const MethodChannel channel = MethodChannel('flutter_pcm_sound/methods');
+  const MethodChannel channel = MethodChannel('flutter_pcm_sound_plus/methods');
   final List<MethodCall> log = <MethodCall>[];
 
   setUp(() {

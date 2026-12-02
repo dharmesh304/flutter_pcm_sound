@@ -57,7 +57,7 @@ enum AndroidLegacyStreamType {
 }
 
 class FlutterPcmSound {
-  static const MethodChannel _channel = MethodChannel('flutter_pcm_sound/methods');
+  static const MethodChannel _channel = MethodChannel('flutter_pcm_sound_plus/methods');
 
   static Function(int)? onFeedSamplesCallback;
 

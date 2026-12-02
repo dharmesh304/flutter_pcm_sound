@@ -1,4 +1,4 @@
-import 'package:flutter_pcm_sound/flutter_pcm_sound.dart';
+import 'package:flutter_pcm_sound_plus/flutter_pcm_sound_plus.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {

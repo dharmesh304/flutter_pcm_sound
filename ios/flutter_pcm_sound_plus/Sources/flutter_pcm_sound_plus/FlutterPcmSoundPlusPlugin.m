@@ -1,4 +1,4 @@
-#import "FlutterPcmSoundPlugin.h"
+#import "FlutterPcmSoundPlusPlugin.h"
 #import <AudioToolbox/AudioToolbox.h>
 
 #if TARGET_OS_IOS
@@ -6,7 +6,7 @@
 #endif
 
 #define kOutputBus 0
-#define NAMESPACE @"flutter_pcm_sound"
+#define NAMESPACE @"flutter_pcm_sound_plus"
 
 typedef NS_ENUM(NSUInteger, LogLevel) {
     none = 0,
@@ -15,7 +15,7 @@ typedef NS_ENUM(NSUInteger, LogLevel) {
     verbose = 3,
 };
 
-@interface FlutterPcmSoundPlugin ()
+@interface FlutterPcmSoundPlusPlugin ()
 @property(nonatomic) NSObject<FlutterPluginRegistrar> *registrar;
 @property(nonatomic) FlutterMethodChannel *mMethodChannel;
 @property(nonatomic) LogLevel mLogLevel;
@@ -31,14 +31,14 @@ typedef NS_ENUM(NSUInteger, LogLevel) {
 @property(nonatomic) BOOL mAllowBackgroundAudio;
 @end
 
-@implementation FlutterPcmSoundPlugin
+@implementation FlutterPcmSoundPlusPlugin
 
 + (void)registerWithRegistrar:(NSObject<FlutterPluginRegistrar> *)registrar
 {
     FlutterMethodChannel *methodChannel = [FlutterMethodChannel methodChannelWithName:NAMESPACE @"/methods"
                                                                     binaryMessenger:[registrar messenger]];
 
-    FlutterPcmSoundPlugin *instance = [[FlutterPcmSoundPlugin alloc] init];
+    FlutterPcmSoundPlusPlugin *instance = [[FlutterPcmSoundPlusPlugin alloc] init];
     instance.mMethodChannel = methodChannel;
     instance.mLogLevel = verbose;
     instance.mSamples = [NSMutableData new];
@@ -322,7 +322,7 @@ static OSStatus RenderCallback(void *inRefCon,
                                UInt32 inNumberFrames,
                                AudioBufferList *ioData)
 {
-    FlutterPcmSoundPlugin *instance = (__bridge FlutterPcmSoundPlugin *)(inRefCon);
+    FlutterPcmSoundPlusPlugin *instance = (__bridge FlutterPcmSoundPlusPlugin *)(inRefCon);
 
     NSUInteger totalFeeds = 0;
     NSUInteger remainingFrames;

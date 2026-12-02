@@ -1,4 +1,4 @@
-group = "com.lib.flutter_pcm_sound"
+group = "com.lib.flutter_pcm_sound_plus"
 version = "1.0"
 
 buildscript {
@@ -24,7 +24,7 @@ plugins {
 }
 
 android {
-    namespace = "com.lib.flutter_pcm_sound"
+    namespace = "com.lib.flutter_pcm_sound_plus"
 
     compileSdk = 36
 

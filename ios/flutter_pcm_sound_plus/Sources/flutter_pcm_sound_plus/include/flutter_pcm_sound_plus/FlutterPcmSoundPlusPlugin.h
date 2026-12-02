@@ -6,7 +6,7 @@
 #import <Flutter/Flutter.h>
 #endif
 
-#define NAMESPACE @"flutter_pcm_sound"
+#define NAMESPACE @"flutter_pcm_sound_plus"
 
-@interface FlutterPcmSoundPlugin : NSObject<FlutterPlugin>
+@interface FlutterPcmSoundPlusPlugin : NSObject<FlutterPlugin>
 @end

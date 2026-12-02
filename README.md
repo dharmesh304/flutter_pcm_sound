@@ -1,16 +1,12 @@
-## Update: NO LONGER MAINTAINED!
-
-This package is no longer maintained. 
-
----
-
-[![pub package](https://img.shields.io/pub/v/flutter_pcm_sound.svg)](https://pub.dartlang.org/packages/flutter_pcm_sound)
+[![pub package](https://img.shields.io/pub/v/flutter_pcm_sound_plus.svg)](https://pub.dev/packages/flutter_pcm_sound_plus)
 
 <p align="center">
-    <img alt="Logo" src="https://github.com/chipweinberger/flutter_pcm_sound/blob/master/site/logo.png?raw=true" style="height: 300px;" />
+    <img alt="Logo" src="https://github.com/dharmesh304/flutter_pcm_sound/blob/master/site/logo.png?raw=true" style="height: 300px;" />
 </p>
 
 Send real-time PCM audio (16-bit integer) to your device speakers, from your Flutter app!
+
+> A maintained continuation of `flutter_pcm_sound` updated for modern Flutter (3.50+), Android Gradle Kotlin DSL, and iOS/macOS Swift Package Manager.
 
 ## No Dependencies
 
@@ -18,9 +14,9 @@ FlutterPcmSound has zero dependencies besides Flutter, Android, iOS, and MacOS t
 
 ## For Real-Time Audio, *Not* Audio Files
 
-Unlike other plugins, `flutter_pcm_sound` does *not* use audio files (For example: [flutter_soloud](https://pub.dev/packages/flutter_soloud), [sound_pool](https://pub.dev/packages/soundpool)).
+Unlike other plugins, `flutter_pcm_sound_plus` does *not* use audio files (For example: [flutter_soloud](https://pub.dev/packages/flutter_soloud), [sound_pool](https://pub.dev/packages/soundpool)).
 
-Instead, `flutter_pcm_sound` is for apps that generate audio in realtime a few milliseconds before you hear it. For example, using [dart_melty_soundfont](https://pub.dev/packages/dart_melty_soundfont).
+Instead, `flutter_pcm_sound_plus` is for apps that generate audio in realtime a few milliseconds before you hear it. For example, using [dart_melty_soundfont](https://pub.dev/packages/dart_melty_soundfont).
 
 
 ## Callback Based
@@ -31,7 +27,7 @@ You can lower the feed threshold using `setFeedThreshold` to achieve real time a
 
 ## Event Based Feeding
 
-Unlike traditional audio libraries which use a high-frequency timer-based audio callback, `flutter_pcm_sound` uses a low-frequency event-based callback. This integrates more seamlessly in the existing Flutter event loop, without necessitating an Isolate to ensure precise timing.
+Unlike traditional audio libraries which use a high-frequency timer-based audio callback, `flutter_pcm_sound_plus` uses a low-frequency event-based callback. This integrates more seamlessly in the existing Flutter event loop, without necessitating an Isolate to ensure precise timing.
 
 Your feed callback is invoked _once_ for each of these events:
 - **Low-buffer event** – when the number of buffered frames falls **below** the threshold set with `setFeedThreshold`, i.e `remainingFrames < threshold`.
@@ -39,15 +35,15 @@ Your feed callback is invoked _once_ for each of these events:
 
 **Note:** _once_ means once per `feed()` — every time you feed new data, the plugin will trigger another low-buffer or zero event when necessary.
 
-> 💡 **Tip:**  By altering how many extra samples you `feed` beyond your threshold, you can control how often `flutter_pcm_sound` invokes your feed callback.
+> 💡 **Tip:**  By altering how many extra samples you `feed` beyond your threshold, you can control how often `flutter_pcm_sound_plus` invokes your feed callback.
 
 > 💡 **Tip:** You should still consider running your sound code in a Dart `Isolate`, so that it is decoupled from UI framedrops.
 
 ## Timer Based Feeding
 
-If you prefer, it's easy to wrap `flutter_pcm_sound` to simulate traditional timer-based feeding, i.e. invoking your feed callback at a specific preferrred rate, using a Dart timer.
+If you prefer, it's easy to wrap `flutter_pcm_sound_plus` to simulate traditional timer-based feeding, i.e. invoking your feed callback at a specific preferrred rate, using a Dart timer.
 
- 1) Set a large feed threshold so that `flutter_pcm_sound` regularly tells you its `remainingFrames` 
+ 1) Set a large feed threshold so that `flutter_pcm_sound_plus` regularly tells you its `remainingFrames` 
  
  2) Start a Dart-side `Timer.periodic(...)` or `Ticker` 
  
@@ -58,7 +54,7 @@ If you prefer, it's easy to wrap `flutter_pcm_sound` to simulate traditional tim
 
 ```dart
 import 'dart:async';
-import 'package:flutter_pcm_sound/flutter_pcm_sound.dart';
+import 'package:flutter_pcm_sound_plus/flutter_pcm_sound_plus.dart';
 
 typedef FeedCallback = List<int> Function(int remainingFrames);
 
@@ -172,7 +168,7 @@ To play audio, just keep calling `feed`.
 
 To stop audio, just stop calling `feed`.
 
-> 💡 **Tip:** If you prefer a traditional timer-based API with `start()` and `stop()`, I recommend wrapping `flutter_pcm_sound` as described in [Timer Based Feeding](#timer-based-feeding).
+> 💡 **Tip:** If you prefer a traditional timer-based API with `start()` and `stop()`, I recommend wrapping `flutter_pcm_sound_plus` as described in [Timer Based Feeding](#timer-based-feeding).
 
 ## Is Playing?
 
@@ -200,7 +196,7 @@ FlutterPcmSound.start(); // for convenience. Equivalent to calling onFeed(0);
 
 ## ⭐ Stars ⭐
 
-Please star this repo & on [pub.dev](https://pub.dev/packages/flutter_pcm_sound). We all benefit from having a larger community.
+Please star this repo & on [pub.dev](https://pub.dev/packages/flutter_pcm_sound_plus). We all benefit from having a larger community.
 
 ## Example App
 
